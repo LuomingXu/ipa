@@ -1,6 +1,6 @@
 {
   "release": "https://github.com/LuomingXu/ipa/releases/tag/latest",
-  "release_updated": "2026-12-01T10:21:51Z",
+  "release_updated": "2026-12-02T17:13:38Z",
   "apps": [
     {
       "name": "PiliNara_ios_2.2.0+6231.ipa",
@@ -14,10 +14,10 @@
     {
       "name": "fluxdo-unsigned.ipa",
       "repo": "Lingyan000/fluxdo",
-      "tag": "v0.2.31",
-      "size": 42460860,
-      "sha256": "c26cba320605be746817e9502f47f2b4b0ac0ff5a8b5a8c8ec3c4a50b0d68389",
-      "published": "2026-11-20",
+      "tag": "v0.2.32",
+      "size": 48777090,
+      "sha256": "8c7027fdfcd182b4fd3e6685c15a1d5ca7b6a57e9092fcf1eda3010ace8c1791",
+      "published": "2026-12-02",
       "url": "https://github.com/LuomingXu/ipa/releases/latest/download/fluxdo-unsigned.ipa"
     },
     {
