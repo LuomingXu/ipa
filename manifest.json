@@ -1,15 +1,15 @@
 {
   "release": "https://github.com/LuomingXu/ipa/releases/tag/latest",
-  "release_updated": "2026-12-03T21:19:22Z",
+  "release_updated": "2026-12-10T12:46:59Z",
   "apps": [
     {
-      "name": "PiliNara_ios_2.2.0+6231.ipa",
+      "name": "PiliNara_ios_2.2.1+6286.ipa",
       "repo": "Starfallan/PiliNara",
-      "tag": "2.2.0",
-      "size": 26646283,
-      "sha256": "9641a3a86d4f5b7ffe2e7d3b5fc69327509ae9fc757544419ec8acfabfcb9dcc",
-      "published": "2026-11-09",
-      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PiliNara_ios_2.2.0+6231.ipa"
+      "tag": "2.2.1",
+      "size": 26751816,
+      "sha256": "1f237392d987d599e013705c26f1208c22ab2f9b9b9e76a9dceac76482ea91a1",
+      "published": "2026-12-09",
+      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PiliNara_ios_2.2.1+6286.ipa"
     },
     {
       "name": "fluxdo-unsigned.ipa",
@@ -39,13 +39,22 @@
       "url": "https://github.com/LuomingXu/ipa/releases/latest/download/VeneraNext-ios-1.19.0+256.ipa"
     },
     {
-      "name": "PureLive-5.8.0-5152-ios-unsigned.ipa",
+      "name": "PureLive-5.9.0-5153-ios-unsigned.ipa",
       "repo": "wzgrx/PureLive",
-      "tag": "v5.8.0+5152",
-      "size": 56491562,
-      "sha256": "b331eed6173c7d50dd0e3c1a28fa8c8a905f640ba6112fc5f2cea68af5aa90c6",
-      "published": "2026-12-02",
-      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PureLive-5.8.0-5152-ios-unsigned.ipa"
+      "tag": "v5.9.0+5153",
+      "size": 57527240,
+      "sha256": "06f3f3a0098367d5009c45fcd3535c1b5a871c3eb3fb3865cf09690fba572ffc",
+      "published": "2026-12-09",
+      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PureLive-5.9.0-5153-ios-unsigned.ipa"
+    },
+    {
+      "name": "SideStore.ipa",
+      "repo": "SideStore/SideStore",
+      "tag": "nightly",
+      "size": 30681634,
+      "sha256": "3423b6296158713d9497cd6c0816c3214e2369abf40d772e1249d7c2096316fc",
+      "published": "2026-10-27",
+      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/SideStore.ipa"
     }
   ]
 }
