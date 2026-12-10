@@ -219,7 +219,7 @@ function render(data) {
     const meta = document.createElement('div');
     meta.className = 'meta';
     const parts = [formatSize(app.size)];
-    if (app.published) parts.push('上游发布 ' + app.published);
+    if (app.published) parts.push('上游更新 ' + app.published);
     meta.textContent = parts.join(' · ');
     info.appendChild(meta);
 

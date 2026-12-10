@@ -19,7 +19,7 @@ OUTPUT = ROOT / "manifest.json"
 API = "https://api.github.com"
 
 
-def api_get(path: str, token: str) -> dict:
+def api_get(path: str, token: str):
     req = urllib.request.Request(
         f"{API}{path}",
         headers={
@@ -33,14 +33,33 @@ def api_get(path: str, token: str) -> dict:
         return json.load(resp)
 
 
-def read_upstreams() -> list[tuple[str, str]]:
+def get_release(upstream: str, ref: str, token: str) -> dict:
+    if ref != "latest":
+        return api_get(f"/repos/{upstream}/releases/tags/{ref}", token)
+
+    release = api_get(f"/repos/{upstream}/releases/latest", token)
+    if any(a["name"].lower().endswith(".ipa") for a in release.get("assets", [])):
+        return release
+
+    # 有些上游会把 latest 让给别的产物，回退到最近一个含 IPA 的 release
+    for candidate in api_get(f"/repos/{upstream}/releases?per_page=30", token):
+        if candidate.get("draft"):
+            continue
+        if any(a["name"].lower().endswith(".ipa") for a in candidate.get("assets", [])):
+            return candidate
+    return release
+
+
+def read_upstreams() -> list[tuple[str, str, str]]:
     entries = []
     for line in UPSTREAMS_FILE.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        parts = line.split(None, 1)
-        entries.append((parts[0], parts[1].strip() if len(parts) > 1 else "*.ipa"))
+        parts = line.split(None, 2)
+        pattern = parts[1].strip() if len(parts) > 1 else "*.ipa"
+        ref = parts[2].strip() if len(parts) > 2 else "latest"
+        entries.append((parts[0], pattern, ref))
     return entries
 
 
@@ -48,19 +67,21 @@ def build(repo: str, tag: str, token: str) -> dict:
     upstreams = read_upstreams()
 
     meta = {}
-    for upstream, pattern in upstreams:
-        release = api_get(f"/repos/{upstream}/releases/latest", token)
+    for upstream, pattern, ref in upstreams:
+        release = get_release(upstream, ref, token)
         for asset in release.get("assets", []):
             name = asset["name"]
             if name.lower().endswith(".ipa") and fnmatchcase(name, pattern):
                 meta[name] = {
                     "repo": upstream,
                     "tag": release["tag_name"],
-                    "published": (release.get("published_at") or "")[:10],
+                    "published": (
+                        asset.get("updated_at") or release.get("published_at") or ""
+                    )[:10],
                 }
 
     mirror = api_get(f"/repos/{repo}/releases/tags/{tag}", token)
-    order = {up: i for i, (up, _) in enumerate(upstreams)}
+    order = {up: i for i, (up, _, _) in enumerate(upstreams)}
     apps = []
     # 以镜像里实际存在的 asset 为准，保证页面不会列出下载不到的文件
     for asset in mirror.get("assets", []):

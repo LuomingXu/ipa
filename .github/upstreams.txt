@@ -1,6 +1,7 @@
-# 每行: owner/repo [资产 glob]，省略 glob 时取该 release 全部 *.ipa
+# 每行: owner/repo [资产 glob] [release tag]，省略 glob 时取全部 *.ipa，省略 tag 时取 latest
 Starfallan/PiliNara
 Lingyan000/fluxdo
 LiveContainer/LiveContainer LiveContainer.ipa
 CyrilPeng/Venera-Next
 wzgrx/PureLive *-ios-unsigned.ipa
+SideStore/SideStore SideStore.ipa nightly

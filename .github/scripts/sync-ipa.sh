@@ -22,14 +22,25 @@ run() {
 declare -A want_digest want_url want_meta have_id have_digest
 order=()
 
+JQ_ASSETS='
+  .tag_name as $tag | .published_at as $pub |
+  .assets[] | select(.name | ascii_downcase | endswith(".ipa")) |
+  [.name, (.digest // ""), (.size | tostring), .browser_download_url, $tag, (.updated_at // $pub)] | @tsv
+'
+JQ_LATEST_WITH_IPA='first(.[] | select(.draft | not) | select(any(.assets[]; (.name | ascii_downcase | endswith(".ipa")))))'
+
 for line in "${UPSTREAMS[@]}"; do
-  read -r r pattern <<<"$line"
+  read -r r pattern ref <<<"$line"
   pattern="${pattern:-*.ipa}"
-  gh api "repos/$r/releases/latest" --jq '
-    .tag_name as $tag | .published_at as $pub |
-    .assets[] | select(.name | ascii_downcase | endswith(".ipa")) |
-    [.name, (.digest // ""), (.size | tostring), .browser_download_url, $tag, $pub] | @tsv
-  ' >"$work/up.tsv"
+  if [ -z "$ref" ] || [ "$ref" = latest ]; then
+    gh api "repos/$r/releases/latest" --jq "$JQ_ASSETS" >"$work/up.tsv" || :
+    # 有些上游会把 latest 让给别的产物，回退到最近一个含 IPA 的 release
+    if [ ! -s "$work/up.tsv" ]; then
+      gh api "repos/$r/releases?per_page=30" --jq "$JQ_LATEST_WITH_IPA | $JQ_ASSETS" >"$work/up.tsv"
+    fi
+  else
+    gh api "repos/$r/releases/tags/$ref" --jq "$JQ_ASSETS" >"$work/up.tsv"
+  fi
 
   matched=0
   while IFS=$'\t' read -r name digest size url tag pub; do
@@ -87,7 +98,7 @@ done
 
 {
   printf '每日自动同步的上游 IPA 镜像，保留上游原始文件名。只在上游有更新时替换文件。\n\n'
-  printf '| 应用 | 上游版本 | 文件 | 大小 | 上游发布 |\n'
+  printf '| 应用 | 上游版本 | 文件 | 大小 | 上游更新 |\n'
   printf '| --- | --- | --- | --- | --- |\n'
   for name in "${order[@]}"; do
     IFS=$'\t' read -r repo tag size pub <<<"${want_meta[$name]}"
