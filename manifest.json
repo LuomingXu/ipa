@@ -1,6 +1,6 @@
 {
   "release": "https://github.com/LuomingXu/ipa/releases/tag/latest",
-  "release_updated": "2026-12-18T01:11:29Z",
+  "release_updated": "2026-12-19T00:59:41Z",
   "apps": [
     {
       "name": "PiliNara_ios_2.2.1+6286.ipa",
@@ -30,13 +30,13 @@
       "url": "https://github.com/LuomingXu/ipa/releases/latest/download/LiveContainer.ipa"
     },
     {
-      "name": "VeneraNext-ios-1.20.1+258.ipa",
+      "name": "VeneraNext-ios-1.20.2+259.ipa",
       "repo": "CyrilPeng/Venera-Next",
-      "tag": "v1.20.1",
-      "size": 22140462,
-      "sha256": "0c439a8d6234bc807bc38538eb1a5520ca16c16c5ebb585bfecf13d04fa62333",
-      "published": "2026-12-17",
-      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/VeneraNext-ios-1.20.1+258.ipa"
+      "tag": "v1.20.2",
+      "size": 22168163,
+      "sha256": "7d2396728ec0fb7b23eeaddc83d69a233d25615456d3beb63cf1446a00731d9e",
+      "published": "2026-12-18",
+      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/VeneraNext-ios-1.20.2+259.ipa"
     },
     {
       "name": "PureLive-5.9.0-5153-ios-unsigned.ipa",
