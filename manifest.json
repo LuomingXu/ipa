@@ -1,15 +1,15 @@
 {
   "release": "https://github.com/LuomingXu/ipa/releases/tag/latest",
-  "release_updated": "2026-12-23T01:56:26Z",
+  "release_updated": "2026-12-25T02:06:58Z",
   "apps": [
     {
-      "name": "PiliNara_ios_2.2.1+6286.ipa",
+      "name": "PiliNara_ios_2.2.2+6344.ipa",
       "repo": "Starfallan/PiliNara",
-      "tag": "2.2.1",
-      "size": 26751816,
-      "sha256": "1f237392d987d599e013705c26f1208c22ab2f9b9b9e76a9dceac76482ea91a1",
-      "published": "2026-12-09",
-      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PiliNara_ios_2.2.1+6286.ipa"
+      "tag": "2.2.2",
+      "size": 26864765,
+      "sha256": "c223738f1a852d75288bf8428e071b2d079d94ff66d76dd3208b8ed43ee26c13",
+      "published": "2026-12-24",
+      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PiliNara_ios_2.2.2+6344.ipa"
     },
     {
       "name": "fluxdo-unsigned.ipa",
