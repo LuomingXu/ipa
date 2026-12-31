@@ -1,6 +1,6 @@
 {
   "release": "https://github.com/LuomingXu/ipa/releases/tag/latest",
-  "release_updated": "2026-12-28T01:56:16Z",
+  "release_updated": "2026-12-31T02:07:10Z",
   "apps": [
     {
       "name": "PiliNara_ios_2.2.2+6344.ipa",
@@ -39,13 +39,13 @@
       "url": "https://github.com/LuomingXu/ipa/releases/latest/download/VeneraNext-ios-1.21.0+260.ipa"
     },
     {
-      "name": "PureLive-5.8.0-5152-ios-unsigned.ipa",
+      "name": "PureLive-6.1.2-6103-ios-unsigned.ipa",
       "repo": "wzgrx/PureLive",
-      "tag": "v5.8.0+5152",
-      "size": 56491562,
-      "sha256": "b331eed6173c7d50dd0e3c1a28fa8c8a905f640ba6112fc5f2cea68af5aa90c6",
-      "published": "2026-12-02",
-      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PureLive-5.8.0-5152-ios-unsigned.ipa"
+      "tag": "v6.1.2",
+      "size": 71025006,
+      "sha256": "3f3ba817c24bd9c3817a47f4fe30a057e1e03b064277bb86b273b59649586ec0",
+      "published": "2026-12-30",
+      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PureLive-6.1.2-6103-ios-unsigned.ipa"
     },
     {
       "name": "SideStore.ipa",
