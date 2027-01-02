@@ -1,6 +1,6 @@
 {
   "release": "https://github.com/LuomingXu/ipa/releases/tag/latest",
-  "release_updated": "2027-01-02T02:24:07Z",
+  "release_updated": "2027-01-02T14:03:34Z",
   "apps": [
     {
       "name": "PiliNara_ios_2.2.2+6344.ipa",
@@ -39,13 +39,13 @@
       "url": "https://github.com/LuomingXu/ipa/releases/latest/download/VeneraNext-ios-1.22.0+261.ipa"
     },
     {
-      "name": "PureLive-6.1.7-6108-ios-unsigned.ipa",
+      "name": "PureLive-6.1.8-6109-ios-unsigned.ipa",
       "repo": "wzgrx/PureLive",
-      "tag": "v6.1.7",
-      "size": 71268007,
-      "sha256": "a2a077c186cbf680abd849e9cf487310d46536f104b209fbf0da776c2f294145",
-      "published": "2027-01-01",
-      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PureLive-6.1.7-6108-ios-unsigned.ipa"
+      "tag": "v6.1.8",
+      "size": 71274633,
+      "sha256": "b6f5363e25d9e0395be90f97f845b59419f73763df0cdc4fcf05a1de3d11499f",
+      "published": "2027-01-02",
+      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/PureLive-6.1.8-6109-ios-unsigned.ipa"
     },
     {
       "name": "SideStore.ipa",
@@ -55,6 +55,15 @@
       "sha256": "3423b6296158713d9497cd6c0816c3214e2369abf40d772e1249d7c2096316fc",
       "published": "2026-10-27",
       "url": "https://github.com/LuomingXu/ipa/releases/latest/download/SideStore.ipa"
+    },
+    {
+      "name": "HDmanager-0.7.3.ipa",
+      "repo": "hseons/HDManager",
+      "tag": "v0.7.3",
+      "size": 1866518,
+      "sha256": "f21592df28544fb489e0f4f6503737bd448f9140e10dd5a174726358c6f799a1",
+      "published": "2026-12-23",
+      "url": "https://github.com/LuomingXu/ipa/releases/latest/download/HDmanager-0.7.3.ipa"
     }
   ]
 }
