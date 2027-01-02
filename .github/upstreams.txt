@@ -5,3 +5,4 @@ LiveContainer/LiveContainer LiveContainer.ipa
 CyrilPeng/Venera-Next
 wzgrx/PureLive *-ios-unsigned.ipa
 SideStore/SideStore SideStore.ipa nightly
+hseons/HDManager
